@@ -1,0 +1,6 @@
+{
+  "name": "fris-asist-web",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": { "@edgeone/pages-blob": "latest" }
+}
