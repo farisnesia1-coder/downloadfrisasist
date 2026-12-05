@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080f">
+<title>FRIS ASIST – Asisten pintar di layar Anda</title>
+<style>
+:root{--b:rgba(255,255,255,.15);--t:#f5f7ff;--s:rgba(232,238,255,.64);--ac:#6aaeff;--sp:cubic-bezier(.34,1.45,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#06080f;color:var(--t);font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% -10%,#10234f,#06080f 62%)}
+.bg i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.34;will-change:transform;animation:fl 24s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:radial-gradient(circle,#2f6bff,transparent 65%);left:-26vmax;top:-22vmax}
+.bg i:nth-child(2){background:radial-gradient(circle,#8b4dff,transparent 65%);right:-32vmax;top:34vh;animation-delay:-9s}
+.bg i:nth-child(3){background:radial-gradient(circle,#00b8ff,transparent 65%);left:8vw;bottom:-38vmax;animation-delay:-15s}
+@keyframes fl{to{transform:translate3d(6vmax,4vmax,0) scale(1.1)}}
+.g{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--b);border-radius:26px;-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 18px rgba(255,255,255,.03),0 12px 32px rgba(0,0,0,.35)}
+@supports not (backdrop-filter:blur(1px)){.g{background:rgba(24,30,52,.92)}}
+.pg{display:none;max-width:900px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 18px 130px}
+.pg.on{display:block}
+.pg.on .st{animation:up .65s var(--sp) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.98)}}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,9vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:700}
+h2{font-size:28px;letter-spacing:-.02em;font-weight:700}
+h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.s{color:var(--s)} .sm{font-size:14px}
+.grad{background:linear-gradient(120deg,#fff,#8fc4ff 55%,#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:15px 22px;font-weight:600;font-size:16px;line-height:1;font-family:inherit;color:#fff;cursor:pointer;text-decoration:none;transition:transform .4s var(--sp),filter .2s}
+.btn:active{transform:scale(.94)}
+.btn.p{background:linear-gradient(135deg,#3d8bff,#6a5cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px rgba(61,110,255,.45)}
+.btn.q{background:rgba(255,255,255,.1);border:1px solid var(--b);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn svg,.ico svg{width:20px;height:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hero{padding:30px 6px 10px;text-align:center}
+.mark{width:84px;height:84px;margin:0 auto 22px;border-radius:26px;display:grid;place-items:center;animation:bob 5s ease-in-out infinite}
+.mark svg{width:46px;height:46px}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px}
+.chip{padding:8px 14px;border-radius:999px;font-size:13px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:18px}
+.card{padding:20px}
+.ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;color:#9fd0ff;background:linear-gradient(145deg,rgba(106,174,255,.28),rgba(139,100,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.steps{counter-reset:n;display:grid;gap:14px;margin-top:14px}
+.steps li{list-style:none;display:flex;gap:14px;align-items:flex-start}
+.steps li:before{counter-increment:n;content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:rgba(106,174,255,.22);color:#bfe0ff}
+.plan{padding:20px;cursor:pointer;position:relative;transition:transform .45s var(--sp)}
+.plan:active{transform:scale(.97)}
+.plan .pr{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:10px 0 2px}
+.tag{position:absolute;top:16px;right:16px;font-size:12px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,#3d8bff,#6a5cff);font-weight:600}
+.nav{position:fixed;z-index:20;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,430px);display:flex;padding:6px;border-radius:32px}
+.nav b{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:26px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transform:translateX(calc(var(--x,0)*100%));transition:transform .55s var(--sp)}
+.nav button{position:relative;flex:1;background:none;border:0;color:var(--s);font-weight:500;font-size:11px;line-height:1;font-family:inherit;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:color .3s,transform .35s var(--sp)}
+.nav button svg{width:23px;height:23px}
+.nav button.on{color:#fff}.nav button:active{transform:scale(.9)}
+.ft{text-align:center;color:var(--s);font-size:13px;padding:34px 0 0;user-select:none;-webkit-user-select:none}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,4,10,0);visibility:hidden;transition:background .4s,visibility 0s .5s}
+.sheet.on{background:rgba(2,4,10,.55);visibility:visible;transition:background .4s}
+.sheet>div{width:min(100%,520px);max-height:92vh;overflow:auto;border-radius:32px 32px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .6s var(--sp);background:linear-gradient(160deg,rgba(40,50,86,.78),rgba(14,18,34,.86))}
+.sheet.on>div{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 14px}
+.x{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;border:0;color:#fff;background:rgba(255,255,255,.14);display:grid;place-items:center;cursor:pointer}
+.x svg{width:16px;height:16px}
+.qr{position:relative;width:min(240px,66vw);aspect-ratio:1;margin:16px auto 8px;border-radius:22px;background:#fff;padding:10px;overflow:hidden}
+.qr img{width:100%;height:100%;object-fit:contain;display:block;transition:filter .5s}
+.qr.e img{filter:blur(14px) grayscale(1)}
+.qr em{display:none;position:absolute;inset:0;place-items:center;font-style:normal;font-weight:700;color:#111;text-align:center;padding:20px}
+.qr.e em{display:grid}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3d8bff,#9b7bff);transform-origin:left;transition:transform .5s linear}
+.tm{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:-.02em}
+input,textarea{width:100%;font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--b);border-radius:14px;padding:13px 14px;outline:0;margin-top:6px;transition:border-color .25s,background .25s}
+input:focus,textarea:focus{border-color:var(--ac);background:rgba(255,255,255,.12)}
+label{display:block;font-size:13px;color:var(--s);margin-top:14px}
+.pv{width:100%;max-height:200px;object-fit:contain;border-radius:16px;margin-top:10px;display:none}
+.toast{position:fixed;z-index:99;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-140%);padding:12px 18px;border-radius:20px;font-size:14px;max-width:90vw;text-align:center;transition:transform .55s var(--sp)}
+.toast.on{transform:translate(-50%,0)}
+.ann{margin:0 0 14px;padding:12px 16px;border-radius:18px;font-size:14px;display:none}
+.pl{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:8px}.pl .f{grid-column:1/-1}
+a{color:var(--ac)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style></head><body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div id="ann" class="g ann" style="max-width:864px;width:calc(100% - 36px);margin:calc(14px + env(safe-area-inset-top)) auto 0"></div>
+
+<section class="pg on" id="p0">
+ <div class="hero">
+  <div class="mark g st" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="10" rx="4"/><path d="M12 8V4M9.5 13v.01M14.5 13v.01M10 16c1.2.8 2.8.8 4 0"/><circle cx="12" cy="3.5" r="1"/></svg></div>
+  <h1 class="grad st" style="--i:1">FRIS ASIST</h1>
+  <p class="s st" style="--i:2;font-size:19px;margin:14px auto 0;max-width:460px">Scan apa pun di layar, langsung dijawab Google dan AI. Tanpa pindah aplikasi.</p>
+  <div class="row st" style="--i:3;justify-content:center;margin-top:28px">
+   <button class="btn p" data-go="3"><i data-i="down"></i>Unduh aplikasi</button>
+   <button class="btn q" data-go="2"><i data-i="key"></i>Beli lisensi</button>
+  </div>
+  <div class="chips st" style="--i:4"><span class="chip g">Android 11+</span><span class="chip g">OCR tanpa internet</span><span class="chip g">Google AI, Gemini, ChatGPT</span></div>
+ </div>
+ <div class="g card st" style="--i:5;margin-top:22px"><h2>Cara kerja</h2>
+  <ol class="steps" style="padding:0;margin-bottom:0">
+   <li><div><h3>Nyalakan Aksesibilitas</h3><p class="s sm">Izinkan layanan FRIS ASIST sekali saja.</p></div></li>
+   <li><div><h3>Aktifkan panel</h3><p class="s sm">Tombol bulat melayang di atas aplikasi apa pun.</p></div></li>
+   <li><div><h3>Scan lalu kirim</h3><p class="s sm">Pilih area, tekan centang, hasil terbuka di jendela mengambang.</p></div></li>
+  </ol></div>
+</section>
+
+<section class="pg" id="p1">
+ <h2 class="st">Fitur</h2><p class="s st" style="--i:1;margin-top:6px">Semua yang kamu butuhkan, dalam satu panel.</p>
+ <div class="grid" id="fg"></div>
+</section>
+
+<section class="pg" id="p2">
+ <h2 class="st">Beli lisensi</h2><p class="s st" style="--i:1;margin-top:6px">Pilih paket. Bayar lewat QR, kirim bukti, key dikirim admin lewat WhatsApp.</p>
+ <div class="grid" id="pg"></div>
+ <p class="s sm st" style="--i:6;margin-top:18px">Satu key untuk satu perangkat. Ganti HP? Hubungi admin untuk reset.</p>
+</section>
+
+<section class="pg" id="p3">
+ <h2 class="st">Unduh</h2>
+ <div class="g card st" style="--i:1;margin-top:18px">
+  <h3>FRIS ASIST <span id="vv" class="s"></span></h3>
+  <p class="s sm" style="margin-top:4px">Android 11 atau lebih baru · file APK</p>
+  <div class="row" style="margin-top:18px"><button class="btn p" id="dl"><i data-i="down"></i>Unduh APK</button><a class="btn q" id="wa0" target="_blank" rel="noopener"><i data-i="chat"></i>Tanya admin</a></div>
+  <p class="s sm" id="lg" style="margin-top:16px;white-space:pre-line"></p>
+ </div>
+ <div class="g card st" style="--i:2;margin-top:14px"><h3>Cara memasang</h3>
+  <ol class="steps" style="padding:0;margin-bottom:0">
+   <li><p>Unduh file APK, lalu buka. Izinkan pemasangan dari sumber ini bila diminta.</p></li>
+   <li><p>Buka FRIS ASIST dan masukkan key lisensi.</p></li>
+   <li><p>Di halaman Izin, nyalakan layanan Aksesibilitas, lalu aktifkan panel.</p></li>
+  </ol></div>
+</section>
+<div class="pg on" style="padding-top:0;display:block"><div class="ft" id="ft">© FRIS ASIST</div></div>
+
+<nav class="nav g" id="nv"><b></b>
+ <button class="on" data-go="0"><i data-i="home"></i>Beranda</button>
+ <button data-go="1"><i data-i="spark"></i>Fitur</button>
+ <button data-go="2"><i data-i="key"></i>Lisensi</button>
+ <button data-go="3"><i data-i="down"></i>Unduh</button>
+</nav>
+
+<div class="sheet" id="pay"><div class="g" style="position:relative">
+ <div class="grab"></div><button class="x" data-close><i data-i="x"></i></button>
+ <h2 id="pt">Pembayaran</h2><p class="s sm" id="pp"></p>
+ <div class="qr" id="qr"><img id="qi" alt="QR pembayaran" referrerpolicy="no-referrer"><em>QR kedaluwarsa</em></div>
+ <div class="tm" id="tm">30:00</div><div class="bar"><i id="tb"></i></div>
+ <p class="s sm" id="te" style="text-align:center">Scan dengan e-wallet atau m-banking. QR berlaku 30 menit.</p>
+ <button class="btn q" id="rg" style="display:none;width:100%;margin-top:12px">Buat QR baru</button>
+ <label>Nama (opsional)</label><input id="nm" placeholder="Nama kamu" autocomplete="name">
+ <label>Bukti pembayaran (screenshot)</label>
+ <input type="file" id="pf" accept="image/*" hidden>
+ <button class="btn q" id="pb" style="width:100%;margin-top:6px"><i data-i="up"></i>Pilih foto bukti</button>
+ <img class="pv" id="pv" alt="Bukti pembayaran">
+ <button class="btn p" id="sd" style="width:100%;margin-top:16px" disabled><i data-i="chat"></i>Kirim bukti ke WhatsApp</button>
+ <p class="s sm" style="margin-top:12px">Chat langsung terbuka ke admin (+62 895-0847-2073) berisi teks pesan. WhatsApp tidak mengizinkan website melampirkan foto otomatis, jadi foto bukti disalin dan tinggal ditempel di kolom chat (tahan lalu Tempel), atau lampirkan lewat ikon +.</p>
+</div></div>
+
+<div class="sheet" id="adm"><div class="g" style="position:relative">
+ <div class="grab"></div><button class="x" data-close><i data-i="x"></i></button>
+ <div id="lgn"><h2>Admin</h2><label>Kata sandi</label><input type="password" id="pw" autocomplete="off"><button class="btn p" id="lb" style="width:100%;margin-top:16px">Masuk</button></div>
+ <div id="dash" style="display:none"><h2>Dashboard admin</h2>
+  <p class="s sm" style="margin-top:6px">Perubahan tersimpan di browser ini. Agar berlaku untuk semua pengunjung, salin konfigurasi lalu tempel ke bagian CONFIG di file HTML.</p>
+  <div id="af"></div>
+  <div class="g" style="padding:14px;margin-top:14px;border-radius:20px"><h3>Upload APK ke server</h3><p class="s sm" style="margin-top:4px">Isi kolom Versi di atas, pilih file, lalu unggah. Pengunjung langsung bisa mengunduhnya.</p><input type="file" id="uf" accept=".apk,application/vnd.android.package-archive"><div class="bar" style="margin-top:12px"><i id="ub" style="transform:scaleX(0)"></i></div><p class="s sm" id="up"></p><button class="btn p" id="ua" style="width:100%;margin-top:8px"><i data-i="up"></i>Upload ke server</button></div>
+  <div class="row" style="margin-top:18px"><button class="btn p" id="as">Simpan</button><button class="btn q" id="ac">Salin konfigurasi</button><button class="btn q" id="ar">Reset</button></div>
+ </div>
+</div></div>
+<div class="toast g" id="ts"></div>
+
+<script>
+// ===== CONFIG: ubah di sini agar berlaku untuk semua pengunjung =====
+const D={wa:"6289508472073",apk:"FRIS-ASIST.apk",ver:"1.3.1",
+ log:"Tujuan AI (Google AI, Gemini, ChatGPT)\nTema warna & kunci aplikasi PIN/sidik jari\nSembunyikan panel, menu dan tombol bisa diatur",ann:"",
+ plans:[
+ {id:"3",n:"3 Hari",tag:"Uji coba",p:"",qr:"https://files.catbox.moe/5s0mqx.jpeg"},
+ {id:"7",n:"7 Hari",tag:"",p:"",qr:"https://files.catbox.moe/woqlsg.jpeg"},
+ {id:"30",n:"30 Hari",tag:"",p:"",qr:"https://files.catbox.moe/s34xy7.jpeg"},
+ {id:"365",n:"1 Tahun",tag:"Lebih hemat",p:"",qr:"https://files.catbox.moe/2imb9y.jpeg"}]};
+const AH=8733852236837278; // hash kata sandi admin
+// =================================================================
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const hs=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
+let C=JSON.parse(JSON.stringify(D));try{Object.assign(C,JSON.parse(localStorage.fris_cfg||"{}"))}catch(e){}
+const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',down:'<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',doc:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',win:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',sld:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/>',pal:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2.2-.6-1.2.2-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/>',lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chat:'<path d="M4 20l1.5-4.5A8 8 0 1 1 9 18.5z"/>'};
+const ic=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>';
+const F=[["scan","Scan layar ke Google","Pilih area di layar, teks dibaca OCR offline lalu dicari di Google."],["spark","Scan ke AI","Kirim hasil scan ke Google AI, Gemini, atau ChatGPT."],["doc","Baca layar","Teks layar dibaca langsung lewat Aksesibilitas, otomatis OCR bila tidak ada teks."],["img","Gambar ke AI","Potong gambar di layar dan kirim ke Google AI."],["bolt","Perintah AI","Jelaskan, terjemahkan, rangkum, atau jawab soal dengan satu ketukan."],["win","Jendela mengambang","Geser, ubah ukuran, kunci posisi, dan atur transparansi di atas aplikasi apa pun."],["sld","Panel kustom","Ukuran, gaya ikon, urutan menu, dan mode sembunyi sesuai gayamu."],["pal","5 tema warna","Biru, ungu, hijau, hitam, dan terang."],["lock","Kunci aplikasi","Lindungi dengan PIN atau sidik jari."]];
+function toast(m){const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2800)}
+function render(){
+ $$("[data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i));
+ $("#fg").innerHTML=F.map((f,i)=>`<div class="g card st" style="--i:${i+2}"><div class="ico">${ic(f[0])}</div><h3>${f[1]}</h3><p class="s sm" style="margin-top:6px">${f[2]}</p></div>`).join("");
+ $("#pg").innerHTML=C.plans.map((p,i)=>`<div class="g plan st" style="--i:${i+2}" data-plan="${esc(p.id)}" tabindex="0" role="button">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<h3>${esc(p.n)}</h3><div class="pr">${p.p?esc(p.p):"Scan QR"}</div><p class="s sm">${p.p?"Bayar lewat QR":"Nominal tertera di QR"}</p></div>`).join("");
+ $("#vv").textContent="v"+C.ver+(C.size?" · "+(C.size/1048576).toFixed(1)+" MB":"");$("#lg").textContent=C.log;
+ const a=$("#ann");a.style.display=C.ann?"block":"none";a.textContent=C.ann;
+ $("#wa0").href="https://wa.me/"+C.wa;
+}
+// navigasi
+function go(i){$$(".pg[id]").forEach((p,k)=>{p.classList.remove("on");if(k==i){void p.offsetWidth;p.classList.add("on")}});$$("#nv button").forEach((b,k)=>b.classList.toggle("on",k==i));$("#nv").style.setProperty("--x",i);scrollTo({top:0})}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(+g.dataset.go);const p=e.target.closest("[data-plan]");if(p)openPay(p.dataset.plan);if(e.target.closest("[data-close]"))$$(".sheet").forEach(s=>s.classList.remove("on"));if(e.target.classList.contains("sheet"))e.target.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.plan)openPay(e.target.dataset.plan);if(e.key==="Escape")$$(".sheet").forEach(s=>s.classList.remove("on"))});
+$("#dl").onclick=async()=>{
+ const b=$("#dl"),u=(C.apk||"").trim();if(!u)return toast("Link unduhan belum diatur admin");
+ const name="FRIS-ASIST-v"+C.ver+".apk",abs=new URL(u,location.href),same=abs.origin===location.origin;
+ const save=h=>{const a=document.createElement("a");a.href=h;a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast("Unduhan dimulai, cek notifikasi unduhan")};
+ if(C.srv){save("/api/download");return}
+ b.disabled=true;toast("Menyiapkan unduhan…");
+ try{
+  if(same){const r=await fetch(abs,{method:"HEAD"});if(!r.ok)throw 0;save(abs.href)}
+  else{const r=await fetch(abs);if(!r.ok)throw 1;const o=URL.createObjectURL(await r.blob());save(o);setTimeout(()=>URL.revokeObjectURL(o),6e4)}
+ }catch(e){if(same)toast("File APK belum ada di server. Unggah ke folder yang sama dengan index.html");else{toast("Unduhan dimulai");location.href=abs.href}}
+ setTimeout(()=>b.disabled=false,1500)};
+// pembayaran
+let cur=null,tk,exp=0;const L=18e5,fm=n=>String(n).padStart(2,"0");
+function openPay(id){cur=C.plans.find(p=>p.id===id);if(!cur)return;const k="fris_exp_"+id;exp=+localStorage[k]||0;if(exp<Date.now())newQr();
+ $("#pt").textContent="Paket "+cur.n;$("#pp").textContent=cur.p?"Nominal "+cur.p:"Nominal sesuai yang tertera di QR";$("#qi").src=cur.qr;$("#pf").value="";$("#pv").style.display="none";$("#sd").disabled=true;
+ $("#pay").classList.add("on");clearInterval(tk);tk=setInterval(tick,500);tick()}
+function newQr(){exp=Date.now()+L;localStorage["fris_exp_"+cur.id]=exp;tick()}
+function tick(){if(!cur)return;const r=exp-Date.now(),q=$("#qr"),e=r<=0;q.classList.toggle("e",e);$("#rg").style.display=e?"block":"none";
+ $("#tm").textContent=e?"00:00":fm(Math.floor(r/6e4))+":"+fm(Math.floor(r/1e3)%60);$("#tb").style.transform="scaleX("+(e?0:r/L)+")";
+ $("#te").textContent=e?"QR sudah kedaluwarsa. Buat QR baru sebelum membayar. Jika sudah membayar, kirim buktinya.":"Scan dengan e-wallet atau m-banking. QR berlaku 30 menit."}
+$("#rg").onclick=newQr;
+$("#pay").addEventListener("click",e=>{if(e.target.classList.contains("sheet")||e.target.closest("[data-close]"))clearInterval(tk)});
+$("#pb").onclick=()=>$("#pf").click();
+$("#pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$("#pv");v.src=URL.createObjectURL(f);v.style.display="block";$("#sd").disabled=false}
+const wa=t=>"https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);
+function msg(){const d=new Date();return`Halo admin FRIS ASIST, saya sudah melakukan pembayaran lisensi.\nPaket: ${cur.n}${cur.p?"\nNominal: "+cur.p:""}\nNama: ${$("#nm").value.trim()||"-"}\nWaktu: ${d.toLocaleString("id-ID")}\nBukti pembayaran terlampir. Mohon kirimkan key lisensinya. Terima kasih.`}
+async function cpy(f){try{const bm=await createImageBitmap(f),c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;c.getContext("2d").drawImage(bm,0,0);
+ const bl=await new Promise(r=>c.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":bl})]);return 1}catch(e){return 0}}
+$("#sd").onclick=async()=>{const f=$("#pf").files[0];if(!f)return;const t=msg(),b=$("#sd");b.disabled=true;
+ const ok=await cpy(f);toast(ok?"Foto bukti disalin. Tempel di chat WhatsApp lalu kirim":"Chat admin dibuka. Lampirkan foto bukti lewat ikon +");
+ setTimeout(()=>{location.href=wa(t);b.disabled=false},1100)};
+// admin
+let K="",n=0,nt;$("#ft").onclick=()=>{n++;clearTimeout(nt);nt=setTimeout(()=>n=0,2500);if(n>=5){n=0;$("#lgn").style.display="block";$("#dash").style.display="none";$("#pw").value="";$("#adm").classList.add("on")}};
+const fld=(k,l,v,t)=>`<label>${l}</label>${t?`<textarea data-k="${k}" rows="3">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}">`}`;
+$("#lb").onclick=()=>{if(hs($("#pw").value)!==AH){$("#pw").value="";return toast("Kata sandi salah")}K=$("#pw").value;$("#lgn").style.display="none";$("#dash").style.display="block";$$("#dash [data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i));
+ $("#af").innerHTML=fld("apk","File APK: nama file di server ini atau link langsung (https)",C.apk)+fld("ver","Versi",C.ver)+fld("log","Catatan versi",C.log,1)+fld("ann","Pengumuman (kosong = tidak tampil)",C.ann)+fld("wa","Nomor WhatsApp (format 62...)",C.wa)+
+ C.plans.map((p,i)=>`<div class="g" style="padding:14px;margin-top:14px;border-radius:20px"><h3>${esc(p.n)}</h3><div class="pl"><div><label>Harga</label><input data-p="${i}" data-q="p" value="${esc(p.p)}" placeholder="Rp 0"></div><div><label>Label</label><input data-p="${i}" data-q="tag" value="${esc(p.tag)}"></div><div class="f"><label>Link gambar QR</label><input data-p="${i}" data-q="qr" value="${esc(p.qr)}"></div></div></div>`).join("")};
+function collect(){const o=JSON.parse(JSON.stringify(C));$$("#af [data-k]").forEach(e=>o[e.dataset.k]=e.value.trim());$$("#af [data-p]").forEach(e=>o.plans[+e.dataset.p][e.dataset.q]=e.value.trim());return o}
+$("#as").onclick=()=>{C=collect();localStorage.fris_cfg=JSON.stringify(C);render();toast("Tersimpan di browser ini")};
+$("#ac").onclick=async()=>{const t=JSON.stringify(collect(),null,1);try{await navigator.clipboard.writeText(t);toast("Konfigurasi disalin")}catch(e){prompt("Salin konfigurasi:",t)}};
+$("#ar").onclick=()=>{if(!confirm("Kembalikan semua pengaturan ke bawaan?"))return;localStorage.removeItem("fris_cfg");C=JSON.parse(JSON.stringify(D));render();$("#adm").classList.remove("on")};
+$("#ua").onclick=async()=>{const f=$("#uf").files[0],p=$("#up"),bar=$("#ub"),btn=$("#ua");if(!f)return toast("Pilih file APK dulu");
+ const ver=($('#af [data-k="ver"]')||{}).value||C.ver,H={"x-admin-key":K},CH=1048576,n=Math.ceil(f.size/CH);
+ btn.disabled=true;bar.style.transform="scaleX(0)";
+ try{
+  for(let i=0;i<n;i++){let ok=0,err="";
+   for(let t=0;t<3&&!ok;t++){
+    try{const r=await fetch("/api/app?c="+i,{method:"POST",headers:H,body:f.slice(i*CH,(i+1)*CH),cache:"no-store"});
+     if(r.status==401)throw"Kata sandi ditolak server";ok=r.ok;if(!ok)err="kode "+r.status+" "+(await r.text()).slice(0,80)}
+    catch(e){if(typeof e==="string")throw e;err="koneksi terputus"}}
+   if(!ok)throw"Bagian "+(i+1)+" dari "+n+" gagal ("+err+")";
+   bar.style.transform="scaleX("+(i+1)/n+")";p.textContent="Mengunggah "+Math.round((i+1)/n*100)+"%  ("+(i+1)+"/"+n+")"}
+  p.textContent="Menyimpan info versi…";
+  const r=await fetch("/api/app",{method:"POST",headers:{...H,"content-type":"application/json"},body:JSON.stringify({a:"meta",ver,size:f.size,chunks:n})});
+  if(!r.ok)throw"Gagal menyimpan info versi (kode "+r.status+")";
+  const m=await r.json();C.srv=1;C.ver=m.ver;C.size=m.size;render();p.textContent="Selesai. APK sudah bisa diunduh pengunjung.";toast("APK terunggah")}
+ catch(e){p.textContent="Gagal: "+(e.message||e);toast("Upload gagal")}
+ btn.disabled=false};
+render();
+fetch("/api/app",{cache:"no-store"}).then(r=>r.json()).then(m=>{if(m&&m.has){C.srv=1;C.ver=m.ver||C.ver;C.size=m.size;render()}}).catch(()=>{});
+</script></body></html>
