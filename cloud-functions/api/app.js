@@ -10,7 +10,18 @@ export async function onRequest({ request }) {
   const url = new URL(request.url);
 
   if (request.method === "GET") {
-    const m = await store.get("meta.json", { type: "json" });
+    // Potongan file untuk unduhan: GET /api/app?c=<nomor>  (balasan kecil, di bawah batas 6 MB)
+    if (url.searchParams.has("c")) {
+      const i = parseInt(url.searchParams.get("c"), 10);
+      if (!(i >= 0 && i < 5000)) return json({ e: "bad index" }, 400);
+      const k = "chunks/" + String(i).padStart(4, "0");
+      const b =
+        (await store.get(k, { type: "arrayBuffer" })) ||
+        (await store.get(k, { type: "arrayBuffer", consistency: "strong" }));
+      if (!b) return json({ e: "potongan tidak ada" }, 404);
+      return new Response(b, { headers: { "content-type": "application/octet-stream", "cache-control": "no-store" } });
+    }
+    const m = await store.get("meta.json", { type: "json", consistency: "strong" });
     return json(m || { has: false });
   }
   if (request.method !== "POST") return json({ e: "method" }, 405);
