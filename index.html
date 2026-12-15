@@ -145,7 +145,7 @@ a{color:var(--ac)}
  <div class="qr" id="qr"><img id="qi" alt="QR pembayaran" referrerpolicy="no-referrer"><em>QR kedaluwarsa</em></div>
  <div class="tm" id="tm">30:00</div><div class="bar"><i id="tb"></i></div>
  <p class="s sm" id="te" style="text-align:center">Scan dengan e-wallet atau m-banking. QR berlaku 30 menit.</p>
- <button class="btn q" id="rg" style="display:none;width:100%;margin-top:12px">Buat QR baru</button>
+ 
  <label>Nama (opsional)</label><input id="nm" placeholder="Nama kamu" autocomplete="name">
  <label>Bukti pembayaran (screenshot)</label>
  <input type="file" id="pf" accept="image/*" hidden>
@@ -172,16 +172,38 @@ a{color:var(--ac)}
 const D={wa:"6289508472073",apk:"FRIS-ASIST.apk",ver:"1.3.1",
  log:"Tujuan AI (Google AI, Gemini, ChatGPT)\nTema warna & kunci aplikasi PIN/sidik jari\nSembunyikan panel, menu dan tombol bisa diatur",ann:"",
  plans:[
- {id:"3",n:"3 Hari",tag:"Uji coba",p:"",qr:"https://files.catbox.moe/5s0mqx.jpeg"},
- {id:"7",n:"7 Hari",tag:"",p:"",qr:"https://files.catbox.moe/woqlsg.jpeg"},
- {id:"30",n:"30 Hari",tag:"",p:"",qr:"https://files.catbox.moe/s34xy7.jpeg"},
- {id:"365",n:"1 Tahun",tag:"Lebih hemat",p:"",qr:"https://files.catbox.moe/2imb9y.jpeg"}]};
+ {id:"1",n:"1 Hari",tag:"",p:"Rp10.000",qr:"10000"},
+ {id:"2",n:"2 Hari",tag:"",p:"Rp20.000",qr:"20000"},
+ {id:"3",n:"3 Hari",tag:"",p:"Rp30.000",qr:"30000"},
+ {id:"4",n:"4 Hari",tag:"",p:"Rp40.000",qr:"40000"},
+ {id:"5",n:"5 Hari",tag:"",p:"Rp50.000",qr:"50000"},
+ {id:"6",n:"6 Hari",tag:"",p:"Rp60.000",qr:"60000"},
+ {id:"7",n:"7 Hari",tag:"",p:"Rp70.000",qr:"70000"},
+ {id:"30",n:"1 Bulan",tag:"",p:"Rp150.000",qr:"150000"}]};
 const AH=8733852236837278; // hash kata sandi admin
+// QRIS dipangkas dari gambar yang diberikan. Setiap kode sudah berisi nominal tetap.
+const QRS={
+"10000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH9V5w8j8fwCCgZRHJjIIBdaLuR5sl0AukGSoRFq6AXUfl/emRdAIJ1OI0DYggH9VVVVVVfwAAdYKIqZgABP9EP8u8JcAYe9CnY47yAJ2LQhUB0aAHy9GCle9UgDuTWNakYpwDVnaKEiKpgB73H59okqoA/Bz6/DwSKAHTNkWMyCVAIEZl4SvdSgEuZV6zTbuAAIxVyMoNogBHesO0B1N0A+QamPpR4oAIR2OenV0QAEWsR9pJxcgG/rpX/fP9wAo76CJXOjoBlTq9VR8VQAePCiirjooAX9INfLGXyAGR24aqX2CgG/3Ln497fwBN4fEzjlLQAPmNhvvjOEAnAyma4q62AP0b1zfn3jAFktshfb3yAC20Bupm1KwDMi6DlYPoIA3X0Bt++8gAOPR5iJo1YAbXe1KVs8hAG1dk0cY0ugG9Jvho9a/wBh71jFigTYAJxZZ9OQf0AAPNKjKLo8Af23q1zDtVAILL9okZqIgF1fG3zwN/wC6vZQYzJQgBdCZS1rYJcAgi9UDM6sGAf3391qm6OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"20000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8PSrn4kfwCCRig24LIIBdehK1dIl0Auqo8mfLq6AXULJf6CxdAIK074lyoggH9VVVVVVfwAAuoaJbwAABfBkr8KQnwAWWxMpW218AdSg0FwlQ+ACDP3zUpMlAGtPNWB+DygDsSL71SbYQBdejdZMAOMAxMcUxN+cEAFypQyoWmxAJ2IKJjesjAF0DNhoIA1QDRAFD9Z0ZQAl68qQldpQABeKoBnf2mAM1Q66DxQ0AFnd4MY4AtAE/8xP0EV+gBoqNyIm5iYBFaOJV1Z10AeJM0iltomAT9tp/vi32AHgmprbmHzADmsQ8jmgEgA9Iu1CSU6gArApFLLHqgAZOMoU2k04ALSPBX7DTHAEU8dQuqGDgBFvX1y9uRgCRDNSUp+Z4AXzwlJaaYEAYBHvsHm7WAH/2RuxIYFADEq1FtpFfAG/S86zmRkgBgqYS0TRioAJU+d9q0/QAAJCsjEFoyAfxTCVXnNRAILyMY1oaJAF1U9v4rX8gC6+whpC4hQBdWF2RP8t4AgktaNC0iIAf3rZROCeqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"30000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8Myrn40fwCCRmg24bIIBdelK1dIl0Aurp8mfLq6AXUrxf6CxdAIK0/4lyoggH9VVVVVVfwAAqp6JbwAABfNsr8KQnwAWWxMpW218ANSp0FwlQ+AGjN3zUpMlAE1LNWB9DygCoUr71TbYQBZVhdZMAOMAxGc0xN+cEAFzpwyoWmxAIxIUJjesjADUDPhoIA1QDlAED9Z8ZQAj6EqQlRpQAjeeoBnd2mAM1RK6DxQ0AFldgMY4AtAEf8zP0EV+gBIuISIm/iYBVROpV1Y10ASPs0iltomAT/sp/vi32AHmHJrbmHzAFnuA8jmgEgD9IW1CSU6gArCpFLLHqgAJPMoU2k04ALTfRX7DTHAEUUVQuqGDgBdvY1y9uRgCtbJSUp+Z4ABzglJaaYEAkBHvsHm7WAH7xRuxIYFAHAr1FtplfAG+So6zmhkgBgKWS0TVioAJW/t9q0/QAAJCMjEEIyAfyDCVXndRAILKOY1oaJAF1Edv4rX8gC624hpC4hQBdWh2RP8t4AgkzaNC0iIAf33ZROCeqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"40000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8Oirn4kfwCCR8g24TIIBdehK1dIl0AurosmfLq6AXULVf6CxdAIL894lyoggH9VVVVVVfwAA2paJbwAABfFgr8KQnwAWU1MpW218AVSi0FwlQ+AOjKXzUpMlAG1BNWB/DygDsVr71S7YQBbfidZMAOMAxDd0xN+cEAFypMyoWmxALwoEJjesjAD3APhoIA1QDFAkj9Z8ZQAh6MqQlRpQASeaoBnd2mAM1R66DzQ0AFncQMY4AtAF/wzP0EV+gBYsNSIm/iYBVfOpV1a10AaMskiltomAT8up/vi32AHnnJrbmHzAFlvQ8jmgEgB9JW1CSU6gBrCJFLLHqgAJO0oU2k04ALQfBX7DTHAEVUdQuqGDgA1vZ1y9uRgCdLOSUp+Z4BxzwVJaaYEAwBHnsHm7WAf/8RuxIYFAPCt1FtplfAG8So6zmxkgBgKSS0TTioAJV8N9q0/QAAICMjEEIyAfxjOVXndRAIKiMY1oaJAF1Utv4rX8gC62whpC4hQBdWF2RP8t4Agk3aNC0iIAf33ZROCeqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"50000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8OCrn40fwCCR2g24TIIBdenK1dIl0AurJsmfLq6AXU75f6CxdAIK054lyoggH9VVVVVVfwAA+paJbwAABfJor8KQnwAWWxMpW218AVSl0FwlQ+AOTM3zUtMlAAtJNWB8DygCoSr71T7YQBbWidZMAOMAxNc0xN+cEAF1pMyoWmxAK0oaJjesjAH2DOhoIA1QCVBkj9Z0ZQAl64qQldpQAxeUoBnf2mAM1Rq6DzQ0AFlcgMY4AtAFfw+P0EV+gBIoIyIm/iYBNeOZV1Y10AWNM0iltomAT8up/vi32AHgHJrbmHzADltA8jmgEgA8IO1CSU6gALBpFLLHqgApOMoU2k04ALS/xX7DTHAEVEVQuqGDgAFfS1y9uRgC5TPyUp+Z4A1zwVJaaYEAeBHvsHm7WAXz3RuxIYFAPArVFtpFfAG/Sc6zmBkgBgqeS0TTioAJU/d9q1/QAAJjkjEFoyAfxjKVXnNRAILCOY1oaJAF1Utv4rX8gC6mghpC4hQBdWR2RP8t4AgktaNC0iIAf37ZROCeqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"60000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH9Wpw8jsfwCCgRRHJrIIBdaNuR5sl0AulnaoRFq6AXUPR/emRdAII1OI0DYggH9VVVVVVfwAAbZKIqBgABP9MP8u0JcAYc9CnY47yAJ2LQhUB0aADy/mClc9UgD+dWNamYpwBZg6KEjqpgB5wF59okqoA/TTa/DwSKAHUN0WMyCVAJBZn4SvdSgDObW6zTbuAD8xUSMoNogAFeAO0B1N0AtQWmPpR4oAJR2+enX0QAEWtZ9pJxcgG/nsX/fP9wAY79iJXIjoB9aqtVR9VQASLi6irjooAX8JNfLGXyAGS2YaqX2CgE91Ln497fwDN53EzjlLQAPkthvvjOEAXAKma4q62AP3b1zfn3jAFlN0hfb3yAC+EGupm1KwDMi+jlYPoIBhXkRt++8gA7PBhiJo1YALTe1KVs8hAOzZk0cY0ugG8J3ho9K/wBg7vjFimTYAJybp9ORf0AAOMajKLo8Af2Xq1zDtVAIKT7okZqIgF1vG3zwN/wC63BQYzJQgBdCtS1rYJcAgixUDM6sGAf3j91qm6OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"70000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8NSrn4kfwCCR6g24LIIBdevK1dIl0AuqIUmfLq6AXUbFf6CxdAILc54lyoggH9VVVVVVfwAA2oaJbwAABfFkr8KQnwAWWxMpW218AdSq0FwlQ+AKTPXzUtMlAC9MNWB/DygAgSL71TbYQBbXjdZMAOMAxJ8UxN+cEADzpgyoWmxAJ3IAJjesjAFXAOhoIA1QARAFD9Z0ZQBl6wqQldpQAweeoBnd2mAMVR66DzQ0AFldQMY4AtAF/82P0EV+gBouOSIm/iYBdTOZV1Y10ASMs8iltomAT8vp/vi32AHlnJrbmHzADktA8jmgEgB8J+1CSU6gArBpFLLHqgApO0oU2k04ALQfRX7DTHAEUkFQuqGDgAlvU1y9uRgChbISUp+Z4AzzA1JaaYEAEBP3sHm7WAH70RuxIYFALEsVFtplfAG9Sk6zmhkgBhqcS0TXioAJV/t9q1/QAAIi8jEEIyAfyjGVXndRAIL6KY1oaJAF1k9v4rX8gC62whpC4hQBdWJ2RP8t4AgkraNC0iIAf37ZROCeqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+"150000":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8+e1GLUfwCC2gAB/XIIBdC+leDcl0AuiakHPfq6AXXc6/92RdAIJgF4x34ggH9VVVVVVfwAAf2+NY2gABVD43+sMRIAnHk9YcncMAKWLyw7CX5ACniLXTzWhAFEw8nt1yLQBhAMm1I8ZABhE8FHUMTQAwb9hAyftSAKwud1sdh1AJF2bX+iw2ACfz2gabxLAC4mncafHOQBlGH685W9YAefnd0W3lWAO6X1WE2X3AIzBmNs0MRAE/BY31599QCIpZyPn1jYBdfenXqB1oAmJZUjkcI2AV+Ku/E13xALwqV+gSePAEWJxuRzSlQA5ypnzlT1gBXeFVkFbW8AIdlZ01VVIAEXIkzT0cDAEBeQ8VWafAHENuMT/fsQCYFIFaWZagBvv+1Vu2H4ArQ/Qd2NqaAE44lp2DeUALm3IZxzxXAG/j3aCVsWQBhNBlVQCjoAJruV/1n/8AAJ2gj0RYiAfzmGVwTdWAIJPx4tEGNAF1Zsn+yn9QC6X3wr1/WQBdctp+mgBkAgn+rJA1D4Af2oedz1btAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="};
+function qrData(id){
+ const raw=atob(QRS[id]||"");let bits="";
+ for(let i=0;i<raw.length;i++)bits+=raw.charCodeAt(i).toString(2).padStart(8,"0");
+ bits=bits.slice(-61*61);let d="";
+ for(let y=0;y<61;y++){let x=0;while(x<61){if(bits[y*61+x]!=="1"){x++;continue}let z=x+1;while(z<61&&bits[y*61+z]==="1")z++;d+=`M${x} ${y}h${z-x}v1h-${z-x}z`;x=z}}
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 61 61"><rect width="61" height="61" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
 // =================================================================
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const hs=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
-let C=JSON.parse(JSON.stringify(D));try{Object.assign(C,JSON.parse(localStorage.fris_cfg||"{}"))}catch(e){}
+let C=JSON.parse(JSON.stringify(D));try{Object.assign(C,JSON.parse(localStorage.fris_cfg||"{}"))}catch(e){} C.plans=JSON.parse(JSON.stringify(D.plans));
 const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',down:'<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',doc:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',win:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',sld:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/>',pal:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2.2-.6-1.2.2-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/>',lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chat:'<path d="M4 20l1.5-4.5A8 8 0 1 1 9 18.5z"/>'};
 const ic=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>';
 const F=[["scan","Scan layar ke Google","Pilih area di layar, teks dibaca OCR offline lalu dicari di Google."],["spark","Scan ke AI","Kirim hasil scan ke Google AI, Gemini, atau ChatGPT."],["doc","Baca layar","Teks layar dibaca langsung lewat Aksesibilitas, otomatis OCR bila tidak ada teks."],["img","Gambar ke AI","Potong gambar di layar dan kirim ke Google AI."],["bolt","Perintah AI","Jelaskan, terjemahkan, rangkum, atau jawab soal dengan satu ketukan."],["win","Jendela mengambang","Geser, ubah ukuran, kunci posisi, dan atur transparansi di atas aplikasi apa pun."],["sld","Panel kustom","Ukuran, gaya ikon, urutan menu, dan mode sembunyi sesuai gayamu."],["pal","5 tema warna","Biru, ungu, hijau, hitam, dan terang."],["lock","Kunci aplikasi","Lindungi dengan PIN atau sidik jari."]];
@@ -221,16 +243,11 @@ $("#dl").onclick=async()=>{
  }catch(e){if(same)toast("File APK belum ada di server. Unggah ke folder yang sama dengan index.html");else{toast("Unduhan dimulai");location.href=abs.href}}
  setTimeout(()=>b.disabled=false,1500)};
 // pembayaran
-let cur=null,tk,exp=0;const L=18e5,fm=n=>String(n).padStart(2,"0");
-function openPay(id){cur=C.plans.find(p=>p.id===id);if(!cur)return;const k="fris_exp_"+id;exp=+localStorage[k]||0;if(exp<Date.now())newQr();
- $("#pt").textContent="Paket "+cur.n;$("#pp").textContent=cur.p?"Nominal "+cur.p:"Nominal sesuai yang tertera di QR";$("#qi").src=cur.qr;$("#pf").value="";$("#pv").style.display="none";$("#sd").disabled=true;
- $("#pay").classList.add("on");clearInterval(tk);tk=setInterval(tick,500);tick()}
-function newQr(){exp=Date.now()+L;localStorage["fris_exp_"+cur.id]=exp;tick()}
-function tick(){if(!cur)return;const r=exp-Date.now(),q=$("#qr"),e=r<=0;q.classList.toggle("e",e);$("#rg").style.display=e?"block":"none";
- $("#tm").textContent=e?"00:00":fm(Math.floor(r/6e4))+":"+fm(Math.floor(r/1e3)%60);$("#tb").style.transform="scaleX("+(e?0:r/L)+")";
- $("#te").textContent=e?"QR sudah kedaluwarsa. Buat QR baru sebelum membayar. Jika sudah membayar, kirim buktinya.":"Scan dengan e-wallet atau m-banking. QR berlaku 30 menit."}
-$("#rg").onclick=newQr;
-$("#pay").addEventListener("click",e=>{if(e.target.classList.contains("sheet")||e.target.closest("[data-close]"))clearInterval(tk)});
+let cur=null;
+function openPay(id){cur=C.plans.find(p=>p.id===id);if(!cur)return;
+ $("#pt").textContent="Paket "+cur.n;$("#pp").textContent="Nominal pembayaran: "+cur.p;$("#qi").src=qrData(cur.qr);$("#pf").value="";$("#pv").style.display="none";$("#sd").disabled=true;
+ $("#qr").classList.remove("e");$("#rg").style.display="none";$("#te").textContent="Scan QRIS dengan e-wallet atau m-banking. Nominal sudah terisi otomatis, pastikan sesuai paket sebelum membayar.";
+ $("#pay").classList.add("on")}
 $("#pb").onclick=()=>$("#pf").click();
 $("#pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$("#pv");v.src=URL.createObjectURL(f);v.style.display="block";$("#sd").disabled=false}
 const wa=t=>"https://wa.me/"+C.wa+"?text="+encodeURIComponent(t);
@@ -238,15 +255,21 @@ function msg(){const d=new Date();return`Halo admin FRIS ASIST, saya sudah melak
 async function cpy(f){try{const bm=await createImageBitmap(f),c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;c.getContext("2d").drawImage(bm,0,0);
  const bl=await new Promise(r=>c.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":bl})]);return 1}catch(e){return 0}}
 $("#sd").onclick=async()=>{const f=$("#pf").files[0];if(!f)return;const t=msg(),b=$("#sd");b.disabled=true;
+ // Android/Chrome dapat membuka menu berbagi dengan foto + teks sekaligus.
+ try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+   await navigator.share({files:[f],title:"Bukti pembayaran FRIS ASIST",text:t});
+   toast("Pilih WhatsApp pada menu berbagi untuk mengirim teks dan bukti pembayaran.");
+   b.disabled=false;return;
+ }}catch(e){if(e&&e.name==="AbortError"){b.disabled=false;return}}
  const ok=await cpy(f);toast(ok?"Foto bukti disalin. Tempel di chat WhatsApp lalu kirim":"Chat admin dibuka. Lampirkan foto bukti lewat ikon +");
- setTimeout(()=>{location.href=wa(t);b.disabled=false},1100)};
+ setTimeout(()=>{location.href=wa(t);b.disabled=false},700)};
 // admin
 let K="",n=0,nt;$("#ft").onclick=()=>{n++;clearTimeout(nt);nt=setTimeout(()=>n=0,2500);if(n>=5){n=0;$("#lgn").style.display="block";$("#dash").style.display="none";$("#pw").value="";$("#adm").classList.add("on")}};
 const fld=(k,l,v,t)=>`<label>${l}</label>${t?`<textarea data-k="${k}" rows="3">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}">`}`;
 $("#lb").onclick=()=>{if(hs($("#pw").value)!==AH){$("#pw").value="";return toast("Kata sandi salah")}K=$("#pw").value;$("#lgn").style.display="none";$("#dash").style.display="block";$$("#dash [data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i));
  $("#af").innerHTML=fld("apk","File APK: nama file di server ini atau link langsung (https)",C.apk)+fld("ver","Versi",C.ver)+fld("log","Catatan versi",C.log,1)+fld("ann","Pengumuman (kosong = tidak tampil)",C.ann)+fld("wa","Nomor WhatsApp (format 62...)",C.wa)+
- C.plans.map((p,i)=>`<div class="g" style="padding:14px;margin-top:14px;border-radius:20px"><h3>${esc(p.n)}</h3><div class="pl"><div><label>Harga</label><input data-p="${i}" data-q="p" value="${esc(p.p)}" placeholder="Rp 0"></div><div><label>Label</label><input data-p="${i}" data-q="tag" value="${esc(p.tag)}"></div><div class="f"><label>Link gambar QR</label><input data-p="${i}" data-q="qr" value="${esc(p.qr)}"></div></div></div>`).join("")};
-function collect(){const o=JSON.parse(JSON.stringify(C));$$("#af [data-k]").forEach(e=>o[e.dataset.k]=e.value.trim());$$("#af [data-p]").forEach(e=>o.plans[+e.dataset.p][e.dataset.q]=e.value.trim());return o}
+`<div class="g" style="padding:14px;margin-top:14px;border-radius:20px"><h3>Paket & QRIS</h3><p class="s sm" style="margin-top:6px">8 paket dan QRIS nominal tetap ditanam langsung di file website, sehingga tidak perlu mengisi link gambar QR. Untuk mengubah harga, QRIS dengan nominal yang cocok juga harus diganti.</p><p class="sm" style="margin-top:10px">${C.plans.map(p=>esc(p.n)+" — "+esc(p.p)).join("<br>")}</p></div>`};
+function collect(){const o=JSON.parse(JSON.stringify(C));$("#af [data-k]").forEach(e=>o[e.dataset.k]=e.value.trim());return o}
 $("#as").onclick=()=>{C=collect();localStorage.fris_cfg=JSON.stringify(C);render();toast("Tersimpan di browser ini")};
 $("#ac").onclick=async()=>{const t=JSON.stringify(collect(),null,1);try{await navigator.clipboard.writeText(t);toast("Konfigurasi disalin")}catch(e){prompt("Salin konfigurasi:",t)}};
 $("#ar").onclick=()=>{if(!confirm("Kembalikan semua pengaturan ke bawaan?"))return;localStorage.removeItem("fris_cfg");C=JSON.parse(JSON.stringify(D));render();$("#adm").classList.remove("on")};
