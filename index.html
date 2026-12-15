@@ -142,9 +142,8 @@ a{color:var(--ac)}
 <div class="sheet" id="pay"><div class="g" style="position:relative">
  <div class="grab"></div><button class="x" data-close><i data-i="x"></i></button>
  <h2 id="pt">Pembayaran</h2><p class="s sm" id="pp"></p>
- <div class="qr" id="qr"><img id="qi" alt="QR pembayaran" referrerpolicy="no-referrer"><em>QR kedaluwarsa</em></div>
- <div class="tm" id="tm">30:00</div><div class="bar"><i id="tb"></i></div>
- <p class="s sm" id="te" style="text-align:center">Scan dengan e-wallet atau m-banking. QR berlaku 30 menit.</p>
+ <div class="qr" id="qr"><img id="qi" alt="QRIS sesuai nominal paket"></div>
+ <p class="s sm" id="te" style="text-align:center">Scan QRIS dengan e-wallet atau m-banking. Nominal sudah terisi otomatis.</p>
  
  <label>Nama (opsional)</label><input id="nm" placeholder="Nama kamu" autocomplete="name">
  <label>Bukti pembayaran (screenshot)</label>
@@ -246,7 +245,7 @@ $("#dl").onclick=async()=>{
 let cur=null;
 function openPay(id){cur=C.plans.find(p=>p.id===id);if(!cur)return;
  $("#pt").textContent="Paket "+cur.n;$("#pp").textContent="Nominal pembayaran: "+cur.p;$("#qi").src=qrData(cur.qr);$("#pf").value="";$("#pv").style.display="none";$("#sd").disabled=true;
- $("#qr").classList.remove("e");$("#rg").style.display="none";$("#te").textContent="Scan QRIS dengan e-wallet atau m-banking. Nominal sudah terisi otomatis, pastikan sesuai paket sebelum membayar.";
+ $("#qr").classList.remove("e");$("#te").textContent="Scan QRIS dengan e-wallet atau m-banking. Nominal sudah terisi otomatis, pastikan sesuai paket sebelum membayar.";
  $("#pay").classList.add("on")}
 $("#pb").onclick=()=>$("#pf").click();
 $("#pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$("#pv");v.src=URL.createObjectURL(f);v.style.display="block";$("#sd").disabled=false}
